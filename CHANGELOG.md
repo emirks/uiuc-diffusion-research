@@ -1,3 +1,7 @@
+## 2026-11-27
+
+- **10:15** SEGUE release repos made public again on the owner's word: github.com/emirks/SEGUE and huggingface.co/emirkisa/SEGUE (private since the evening of 2026-10-07, pending Higgsfield's answer); both load without login. Checked just before: neither repo names Higgsfield in any file or commit; 11 of the 12 example GIFs show a Higgsfield reference clip, and the adapter was trained partly on the 139 Higgsfield clips. Record: misc/2026-10-07_release_licensing/DOSSIER.md (local, git-ignored).
+
 ## 2026-11-17
 
 - **12:05** Project page, phones/tablets: comparison rows show the inputs as one centred pair (reference box + an endpoints box that hugs its two stacked clips, together one clip tall, as on desktop), outputs centred under the arrow (project_page/template_light.html pp-responsive); deployed as site commit 27ed4e5.
