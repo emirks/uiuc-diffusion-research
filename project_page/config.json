@@ -52,12 +52,11 @@
     "2": "MacondoLabs"
   },
   "links": {
-    "paper": "",
+    "paper": "https://arxiv.org/abs/2611.37712",
     "code": "https://github.com/emirks/SEGUE",
     "model": "https://huggingface.co/emirkisa/SEGUE",
-    "dataset": "",
     "supplementary": "supp/",
-    "paper_pdf": "paper.pdf"
+    "paper_pdf": "https://arxiv.org/pdf/2611.37712"
   },
   "bibtex": "@article{kisa2026segue,\n  title={SEGUE: Visual Signal as Exclusive Guidance for One-Shot Transition Effect Generation},\n  author={Kisa, Emir and Escorcia, Victor and Kim, Junho and Schwing, Alexander and Kara, Ozgur and Rehg, James Matthew},\n  journal={arXiv preprint},\n  year={2026}\n}",
   "accent": "#2563eb",

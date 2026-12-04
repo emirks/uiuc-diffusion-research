@@ -91,11 +91,9 @@ LEGEND = ('<div class="seg-legend">'
 
 # header buttons: (key, label, font-awesome icon, link-key); BibTeX scrolls to the bibtex block
 BUTTONS = [
-    ("paper_pdf", "Paper", "fa-solid fa-file-pdf", "paper_pdf"),   # the current PDF build, hosted on the site
-    ("paper", "arXiv", "ai ai-arxiv", "paper"),
+    ("paper", "arXiv", "ai ai-arxiv", "paper"),             # links.paper = the arXiv abs page (2026-12-03)
     ("code", "Code", "fa-brands fa-github", "code"),
     ("model", "Model", "hf", "model"),
-    ("dataset", "Dataset", "hf", "dataset"),
     ("supplementary", "Results gallery", "fa-solid fa-film", "supplementary"),
 ]
 # Hugging Face has no Font Awesome glyph; inline the official logo mark (yellow face) as SVG.
@@ -547,11 +545,12 @@ SUPP_CSS = (
 
 def render_supp_header(cfg):
     """Compact hero for the results gallery: the SEGUE title (accent span), a 'Results gallery'
-    subtitle and one row of two btn-fancy buttons (Project page -> ../, Paper -> ../paper.pdf). No
+    subtitle and one row of two btn-fancy buttons (Project page -> ../, arXiv -> links.paper; was Paper -> ../paper.pdf
+    until 2026-12-03, a stale site copy of the PDF). No
     authors, affiliations, TL;DR or abstract."""
     title_html = _title_html(cfg)
     btns = [("../", "fa-solid fa-arrow-left", "Project page"),
-            ("../paper.pdf", "fa-solid fa-file-pdf", "Paper")]
+            (cfg.get("links", {}).get("paper") or "../paper.pdf", "ai ai-arxiv", "arXiv")]
     bb = []
     for url, icon, label in btns:
         icon_span = '<span class="icon"><i class="%s" aria-hidden="true"></i></span>' % icon
@@ -930,7 +929,10 @@ def seo_head(cfg, page):
           "name": title, "author": authors, "url": site, "image": img,
           "description": _re.sub(r"<[^>]+>", "", TLDR_HTML)}
     if cfg.get("links", {}).get("paper_pdf"):
-        ld["encoding"] = {"@type": "MediaObject", "contentUrl": site + cfg["links"]["paper_pdf"], "encodingFormat": "application/pdf"}
+        pdf = cfg["links"]["paper_pdf"]                      # the arXiv PDF since 2026-12-03 (absolute URL)
+        ld["encoding"] = {"@type": "MediaObject", "contentUrl": pdf if pdf.startswith("http") else site + pdf, "encodingFormat": "application/pdf"}
+    if cfg.get("links", {}).get("paper"):
+        ld["sameAs"] = cfg["links"]["paper"]
     if cfg.get("links", {}).get("code"):
         ld["codeRepository"] = cfg["links"]["code"]
     e = lambda t: html.escape(t, quote=True)

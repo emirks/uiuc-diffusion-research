@@ -1,3 +1,7 @@
+## 2026-12-03
+
+- **18:40** Project page: arXiv link https://arxiv.org/abs/2611.37712 on the arXiv button; the Dataset button and the Paper button (a stale 2026-10-08 site copy of the PDF) removed, so the header reads arXiv / Code / Model / Results gallery; the results gallery's Paper button now points to arXiv; JSON-LD cites the arXiv PDF. site/paper.pdf stays online, unlinked. Deployed as site commit b822e29 (project_page/config.json links, build_page.py BUTTONS + render_supp_header).
+
 ## 2026-11-27
 
 - **10:15** SEGUE release repos made public again on the owner's word: github.com/emirks/SEGUE and huggingface.co/emirkisa/SEGUE (private since the evening of 2026-10-07, pending Higgsfield's answer); both load without login. Checked just before: neither repo names Higgsfield in any file or commit; 11 of the 12 example GIFs show a Higgsfield reference clip, and the adapter was trained partly on the 139 Higgsfield clips. Record: misc/2026-10-07_release_licensing/DOSSIER.md (local, git-ignored).
